@@ -14,8 +14,7 @@ import me.calebeoliveira.persistence.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Optional;
+import java.util.*;
 
 @Singleton
 @RequiredArgsConstructor
@@ -36,7 +35,12 @@ public class JDBCAuthenticationAuthProvider<B> implements HttpRequestAuthenticat
             final String secret = authRequest.getSecret();
             if(maybeUser.get().getPassword().equals(secret)) {
                 LOG.debug("User logged in.");
-                return AuthenticationResponse.success(identity, new ArrayList<>());
+                final HashMap<String, Object> attributes = new HashMap<>();
+                attributes.put("hair_color", "brown");
+                attributes.put("language", "en");
+                return AuthenticationResponse.success(identity,
+                        List.of("ROLE_USER"),
+                        attributes);
             } else {
                 LOG.debug("Wrong password provider for user {}", identity);
             }
